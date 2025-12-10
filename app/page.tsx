@@ -1,65 +1,68 @@
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Catalog from "@/components/Catalog";
+import Footer from "@/components/Footer";
+import { products } from "@/data/products"; 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
+  // Ambil data Best Seller saja untuk Slider
+  const bestSellers = products.filter(p => p.isBestSeller);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="bg-zinc-950 min-h-screen text-white selection:bg-blue-600 selection:text-white">
+      <Navbar />
+      <Hero />
+      
+      {/* SECTION SLIDER BEST SELLER (PERMINTAAN OM RIAN) */}
+      <section className="py-12 border-b border-zinc-900 bg-zinc-950/50">
+        <div className="container mx-auto px-6 mb-6 flex justify-between items-end">
+            <div>
+                <div className="flex items-center gap-2 mb-2">
+                    <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                    <h3 className="text-xs font-bold text-red-500 uppercase tracking-[0.2em]">Hot Items</h3>
+                </div>
+                <h3 className="text-2xl font-black text-white italic">PALING LARIS BULAN INI</h3>
+            </div>
+            <p className="text-xs text-zinc-500 hidden md:block">Geser ke samping untuk lihat lebih banyak →</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        
+        {/* AREA SCROLL HORIZONTAL (SNAP SCROLL) */}
+        <div className="flex overflow-x-auto gap-6 px-6 pb-8 scrollbar-hide snap-x cursor-grab active:cursor-grabbing">
+            {bestSellers.map((item) => (
+                <div key={item.id} className="snap-center shrink-0 w-[280px] group relative">
+                    {/* Gambar */}
+                    <div className="relative h-[350px] w-full mb-3 overflow-hidden border border-zinc-800 group-hover:border-blue-500 transition-colors">
+                        <Image 
+                            src={item.image} 
+                            alt={item.name} 
+                            fill 
+                            className="object-cover group-hover:scale-105 transition-transform duration-500" 
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <p className="text-white font-bold text-sm">Lihat Detail →</p>
+                        </div>
+                    </div>
+                    {/* Info */}
+                    <h4 className="text-white font-bold truncate text-lg">{item.name}</h4>
+                    <p className="text-blue-500 font-mono">Rp {item.price.toLocaleString('id-ID')}</p>
+                </div>
+            ))}
+             
+             {/* Card "Lihat Semua" di ujung slide */}
+             <Link href="#katalog" className="snap-center shrink-0 w-[200px] h-[350px] border border-zinc-800 flex flex-col items-center justify-center hover:bg-zinc-900 transition-colors group">
+                <div className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center mb-4 group-hover:border-white group-hover:bg-white group-hover:text-black transition-all">
+                    <ArrowRight size={20} />
+                </div>
+                <span className="text-zinc-400 font-bold text-sm group-hover:text-white">LIHAT SEMUA</span>
+             </Link>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Catalog />
+      <Footer />
+    </main>
   );
 }
